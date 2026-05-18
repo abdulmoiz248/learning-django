@@ -9,3 +9,13 @@
 7. start project: python [project name]/manage.py runserver
 
 
+
+---
+
+## Creating a project:
+- created an app
+- register app in installed app in project's app.py
+- app has views
+- we register url in apps urls.py
+- then we register urls.py in project's url.py
+- 
