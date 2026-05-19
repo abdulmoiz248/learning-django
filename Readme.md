@@ -18,4 +18,10 @@
 - app has views
 - we register url in apps urls.py
 - then we register urls.py in project's url.py
-- 
+
+## migrations:
+allow to add changes to database
+first we make
+- python manage.py makemigrations
+then we apply
+- python manage.py migrate
