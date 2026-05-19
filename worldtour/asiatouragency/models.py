@@ -11,4 +11,4 @@ class Tour(models.Model):
     
 
     def __str__(self):
-        return self.name
+        return f"{self.name} - {self.destination_city} ({self.duration_days} days) - ${self.price}"

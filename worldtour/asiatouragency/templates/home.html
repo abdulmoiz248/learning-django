@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asia Tour Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07111f;
+            --panel: rgba(11, 20, 38, 0.78);
+            --panel-border: rgba(255, 255, 255, 0.10);
+            --text: #e5eefc;
+            --muted: #a8bbd6;
+            --accent: #6ee7ff;
+            --accent-2: #8b5cf6;
+            --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(110, 231, 255, 0.16), transparent 30%),
+                radial-gradient(circle at top right, rgba(139, 92, 246, 0.20), transparent 32%),
+                linear-gradient(180deg, #050b14 0%, #0b1527 100%);
+        }
+
+        .page {
+            width: min(1100px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 48px 0 72px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 56px 48px;
+            border: 1px solid var(--panel-border);
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+            backdrop-filter: blur(18px);
+            box-shadow: var(--shadow);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(110, 231, 255, 0.12);
+            color: var(--accent);
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        h1 {
+            margin: 20px 0 14px;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+        }
+
+        .subtitle {
+            margin: 0;
+            max-width: 640px;
+            color: var(--muted);
+            font-size: 1.08rem;
+            line-height: 1.7;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .stat {
+            padding: 18px 20px;
+            border: 1px solid var(--panel-border);
+            border-radius: 20px;
+            background: rgba(6, 13, 25, 0.65);
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .section {
+            margin-top: 34px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .tour-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .tour-card {
+            padding: 22px;
+            border: 1px solid var(--panel-border);
+            border-radius: 22px;
+            background: var(--panel);
+            box-shadow: 0 16px 44px rgba(0, 0, 0, 0.22);
+            transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(110, 231, 255, 0.35);
+            box-shadow: 0 22px 52px rgba(0, 0, 0, 0.30);
+        }
+
+        .tour-city {
+            display: inline-flex;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(139, 92, 246, 0.14);
+            color: #d7c7ff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .tour-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+        }
+
+        .tour-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        .empty-state {
+            padding: 28px;
+            border: 1px dashed rgba(255, 255, 255, 0.18);
+            border-radius: 22px;
+            background: rgba(6, 13, 25, 0.55);
+            color: var(--muted);
+            text-align: center;
+        }
+
+        @media (max-width: 720px) {
+            .hero {
+                padding: 32px 22px;
+                border-radius: 22px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                align-items: start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <span class="eyebrow">Asia Tour Agency</span>
+            <h1>Discover unforgettable journeys across Asia</h1>
+            <p class="subtitle">
+                Handpicked travel experiences, iconic destinations, and memorable adventures designed for every kind of explorer.
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <strong>Premium routes</strong>
+                    <span>Carefully selected destinations with top-rated experiences.</span>
+                </div>
+                <div class="stat">
+                    <strong>Flexible trips</strong>
+                    <span>Choose short getaways or longer immersive holidays.</span>
+                </div>
+                <div class="stat">
+                    <strong>Great value</strong>
+                    <span>Transparent pricing with memorable travel packages.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2>Available Tours</h2>
+                    <p>Browse the latest packages and find your next destination.</p>
+                </div>
+            </div>
+
+            {% if tours %}
+                <div class="tour-grid">
+                    {% for tour in tours %}
+                        <article class="tour-card">
+                            <span class="tour-city">{{ tour.destination_city }}</span>
+                            <h3>{{ tour.name }}</h3>
+                            <div class="tour-meta">
+                                <span>{{ tour.duration_days }} days</span>
+                                <span class="price">${{ tour.price }}</span>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    No tours are available right now. Please check back soon for new adventures.
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
